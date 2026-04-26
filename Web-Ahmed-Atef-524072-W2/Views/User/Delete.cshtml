@@ -1,0 +1,40 @@
+﻿@model Web_Ahmed_Atef_524072_W2.Models.User
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Delete</h1>
+
+<h4>User</h4>
+<hr />
+<form asp-action="Delete">
+    <input asp-for="UserId" type="hidden" />
+    <div class="form-group">
+        <label asp-for="Name" class="control-label"></label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="Email" class="control-label"></label>
+        <input asp-for="Email" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="Password" class="control-label"></label>
+        <input asp-for="Password" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="Phone" class="control-label"></label>
+        <input asp-for="Phone" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="Role" class="control-label"></label>
+        <select asp-for="Role" class="form-control">
+            <option>Admin</option>
+            <option>Customer</option>
+        </select>
+    </div>
+    <div class="form-group">
+        <input type="submit" value="Delete" class="btn btn-danger" />
+    </div>
+</form>
+

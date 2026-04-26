@@ -1,0 +1,29 @@
+﻿@model Web_Ahmed_Atef_524072_W2.View_Models.VehicelTypeVM
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>VehicleType</h4>
+<hr />
+<form asp-action="Create">
+    <div class="form-group">
+        <label asp-for="Name" class="control-label"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="BaseFare" class="control-label"></label>
+        <input asp-for="BaseFare" class="form-control" />
+        <span asp-validation-for="BaseFare" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="UserId" class="control-label"></label>
+        <select asp-for="UserId" class ="form-control" asp-items="Model.userss"></select>
+    </div>
+    <div class="form-group">
+        <input type="submit" value="Create" class="btn btn-primary" />
+    </div>
+</form>

@@ -1,0 +1,78 @@
+﻿@model IEnumerable<Web_Ahmed_Atef_524072_W2.View_Models.RideVM>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-outline-primary">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                PickupLocation
+            </th>
+            <th>
+                DropoffLocation
+            </th>
+            <th>
+                RideDateTime
+            </th>
+            <th>
+                Fare
+            </th>
+            <th>
+                Status
+            </th>
+            <th>
+                driver
+            </th>
+            <th>
+                vehicleType
+            </th>
+            <th>
+                user
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @item.PickupLocation
+            </td>
+            <td>
+                @item.DropoffLocation
+            </td>
+            <td>
+                @item.RideDateTime
+            </td>
+            <td>
+                @item.Fare
+            </td>
+            <td>
+                @item.Status
+            </td>
+            <td>
+                @item.DriverName
+            </td>
+            <td>
+                @item.VehicleTypeIdName
+            </td>
+            <td>
+                @item.UserName
+            </td>
+            <td>
+                    @if(item.Status != "Completed")
+                    {
+                        <a asp-action="com" asp-route-id="@item.RideId" class="btn btn-success">Complete</a>
+                    }
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

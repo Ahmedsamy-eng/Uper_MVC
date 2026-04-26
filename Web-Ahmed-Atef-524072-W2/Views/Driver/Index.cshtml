@@ -1,0 +1,61 @@
+﻿@model IEnumerable<Web_Ahmed_Atef_524072_W2.View_Models.DriverVM>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-outline-primary">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                Name
+            </th>
+            <th>
+                LicenceNumber
+            </th>
+            <th>
+                Phone
+            </th>
+            <th>
+                Status
+            </th>
+            <th>
+                UserName
+            </th>
+            <th>
+                Actions
+
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @item.Name
+            </td>
+            <td>
+                @item.LicenceNumber
+            </td>
+            <td>
+                @item.Phone
+            </td>
+            <td>
+                @item.Status
+            </td>
+            <td>
+                @item.UserName
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.DriverId" class="btn btn-warning">Edit</a> 
+                <a asp-action="Delete" asp-route-id="@item.DriverId" class="btn btn-danger">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
